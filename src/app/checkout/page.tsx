@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle, AlertCircle, Phone, MapPin, User, MessageSquare } from 'lucide-react';
 import Header from '../components/Header';
 import { useCart } from '../contexts/CartContext';
+import { Order } from '../types/order';
 
 interface FormData {
   fullName: string;
@@ -79,8 +80,13 @@ export default function CheckoutPage() {
 
     if (!formData.phoneNumber.trim()) {
       newErrors.phoneNumber = 'Phone number is required';
-    } else if (!/^[\+]?[1-9][\d]{0,15}$/.test(formData.phoneNumber.replace(/\s/g, ''))) {
-      newErrors.phoneNumber = 'Please enter a valid phone number';
+    } else {
+      // Remove all non-digit characters except + at the start
+      const cleaned = formData.phoneNumber.trim().replace(/[\s\-\(\)]/g, '');
+      // Allow: optional +, then 7-15 digits (can start with 0)
+      if (!/^[\+]?[\d]{7,15}$/.test(cleaned)) {
+        newErrors.phoneNumber = 'Please enter a valid phone number (7-15 digits)';
+      }
     }
 
     if (!formData.city.trim()) {
@@ -127,6 +133,24 @@ export default function CheckoutPage() {
       // Generate order number
       const orderNum = `ORD-${Date.now().toString().slice(-6)}`;
       setOrderNumber(orderNum);
+      
+      // Save order to localStorage
+      const order = {
+        id: `order-${Date.now()}`,
+        orderNumber: orderNum,
+        items: items,
+        customerInfo: formData,
+        status: 'pending' as const,
+        total: getTotalPrice(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      // Get existing orders
+      const existingOrders = localStorage.getItem('orders');
+      const orders = existingOrders ? JSON.parse(existingOrders) : [];
+      orders.push(order);
+      localStorage.setItem('orders', JSON.stringify(orders));
       
       // Clear cart
       clearCart();

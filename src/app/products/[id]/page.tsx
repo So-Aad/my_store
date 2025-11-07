@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Star, ShoppingCart, Heart, Minus, Plus, Check } from 'lucide-react';
 import Header from '../../components/Header';
 import { PRODUCTS } from '../../data/products';
+import { Product } from '../../types/product';
 import { useCart } from '../../contexts/CartContext';
 
 export default function ProductDetailPage() {
@@ -14,14 +15,31 @@ export default function ProductDetailPage() {
   const router = useRouter();
   const productId = params.id as string;
   const { addItem } = useCart();
-  
-  const product = PRODUCTS.find(p => p.id === productId);
+  const [products, setProducts] = useState(PRODUCTS);
+  const [product, setProduct] = useState(PRODUCTS.find(p => p.id === productId));
   
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [isWishlisted, setIsWishlisted] = useState(false);
+
+  // Load products from localStorage if modified by admin
+  useEffect(() => {
+    const savedProducts = localStorage.getItem('adminProducts');
+    if (savedProducts) {
+      try {
+        const parsedProducts: Product[] = JSON.parse(savedProducts);
+        setProducts(parsedProducts);
+        const foundProduct = parsedProducts.find((p: Product) => p.id === productId);
+        if (foundProduct) {
+          setProduct(foundProduct);
+        }
+      } catch (error) {
+        console.error('Error loading products from localStorage:', error);
+      }
+    }
+  }, [productId]);
 
   if (!product) {
     return (

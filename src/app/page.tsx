@@ -42,16 +42,16 @@ export default function Home() {
                 <a href="#categories" className="inline-flex items-center justify-center rounded-md border-2 border-red-600 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 px-6 py-3 text-sm font-medium tracking-wide transition-transform hover:scale-105">Discover Collection</a>
               </div>
             </div>
-            <div className="border-5 border-red-600 relative w-full h-64 sm:h-80 lg:h-[520px] rounded-xl bg-gradient-to-br from-zinc-900/10 to-zinc-900/5 dark:from-white/10 dark:to-white/5 ring-1 ring-inset ring-black/10 dark:ring-white/10 overflow-hidden opacity-0 animate-slideInRight delay-300">
-  <Image
-    src="/images/heroImage.jpg"
-    alt="Menswear banner"
-    fill
-    sizes="(min-width: 1024px) 50vw, 100vw"
-    className="object-cover object-[top] transition-transform duration-1000 hover:scale-110 "
-    priority
-  />
-</div>
+            <div className="border-b-6 border-r-6 border-red-600 relative w-full aspect-[5/6] sm:aspect-[4/5] lg:aspect-[3/4] max-h-[400px] rounded-xl bg-gradient-to-br from-zinc-900/10 to-zinc-900/5 dark:from-white/10 dark:to-white/5 ring-1 ring-inset ring-black/10 dark:ring-white/10 overflow-hidden opacity-0 animate-slideInRight delay-300">
+              <Image
+                src="/images/heroImage.jpg"
+                alt="Menswear banner"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-[top] transition-transform duration-1000 hover:scale-110"
+                priority
+              />
+            </div>
           </div>
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_20%_10%,rgba(0,0,0,0.06),transparent_60%)] dark:bg-[radial-gradient(80%_60%_at_20%_10%,rgba(255,255,255,0.06),transparent_60%)]" />

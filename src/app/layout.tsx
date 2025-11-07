@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "./contexts/CartContext";
+import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 
 export const metadata: Metadata = {
   title: "Men's Store | Othman Shop",
@@ -15,9 +16,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`antialiased`}>
-        <CartProvider>
-          {children}
-        </CartProvider>
+        <AdminAuthProvider>
+          <CartProvider>
+            {children}
+          </CartProvider>
+        </AdminAuthProvider>
       </body>
     </html>
   );
